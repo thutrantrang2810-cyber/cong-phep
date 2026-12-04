@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Công & Phép</title>
+<meta name="apple-mobile-web-app-title" content="Công & Phép">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#1f3a5f">
+<meta name="robots" content="noindex">
+<script>
+// Cham bieu tuong da ghim (dia chi co #mo) -> vao thang app
+var APP = "https://script.google.com/macros/s/AKfycbx2ROX9UIP2uRbK3iURegn3MJJCufQYnT-Nnofy8IoMPj1AWoY9Ms0sx-Wm8Klwi51S/exec?c=1";
+if (location.hash === "#mo") location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:#f2f4f7;color:#1f2937}
+.top{background:#1f3a5f;color:#fff;padding:14px 18px;font-weight:700;font-size:18px}
+.the{max-width:460px;margin:18px auto;width:calc(100% - 24px);background:#fff;border-radius:14px;padding:22px 20px;box-shadow:0 1px 4px rgba(0,0,0,.08);text-align:center}
+.the img{width:96px;height:96px;border-radius:22px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+h1{font-size:24px;margin:14px 0 4px}
+.phu{color:#6b7280;font-size:14px;margin-bottom:18px}
+a.nut{display:block;background:#1f3a5f;color:#fff;text-decoration:none;font-weight:700;font-size:18px;padding:15px;border-radius:10px}
+.hd{text-align:left;font-size:15px;line-height:1.55;margin-top:20px;border-top:1px solid #e5e7eb;padding-top:14px}
+.hd b{color:#1f3a5f}
+.zalo{display:none;background:#fff4e5;border:2px solid #f59e0b;border-radius:10px;padding:12px;text-align:left;font-size:15px;margin-bottom:16px}
+.zh{color:#4b5563}
+</style></head>
+<body>
+<div class="top">Công & Phép · 考勤與請假</div>
+<div class="the">
+  <div class="zalo" id="zalo"><b>Đang mở trong Zalo:</b> bấm dấu ba chấm góc trên → <b>Mở bằng Safari</b> (iPhone) / <b>Mở bằng trình duyệt</b> (Android), rồi ghim.<br><span class="zh">在Zalo中打开：请点右上角「三个点」→「用Safari打开 / 在浏览器中打开」，再固定到主屏幕。</span></div>
+  <img src="apple-touch-icon.png" alt="logo">
+  <h1>Công & Phép</h1>
+  <div class="phu">Xem công · Sửa ngày quên quẹt · Xác nhận công · Xem phép<br><span class="zh">查看考勤 · 补漏打卡 · 确认考勤 · 查看年假</span></div>
+  <a class="nut" href="https://script.google.com/macros/s/AKfycbx2ROX9UIP2uRbK3iURegn3MJJCufQYnT-Nnofy8IoMPj1AWoY9Ms0sx-Wm8Klwi51S/exec?c=1">Mở app · 打开</a>
+  <div class="hd">
+    <b>Ghim ra màn hình (làm 1 lần, ngay tại trang này):</b><br>
+    • iPhone (Safari): dấu ba chấm ở thanh địa chỉ → Chia sẻ → “Thêm vào MH chính” → Thêm.<br>
+    • Android (Chrome): dấu ba chấm góc trên → “Thêm vào màn hình chính” → Thêm.<br>
+    Lần sau chạm biểu tượng logo là vào thẳng app.<br>
+    <span class="zh"><b>固定到主屏幕（在本页操作一次）：</b>iPhone：地址栏「三个点」→「分享」→「添加到主屏幕」。安卓：右上角「三个点」→「添加到主屏幕」。以后点logo图标直接进入。</span>
+  </div>
+</div>
+<script>
+if (/Zalo|ZaloTheme|MicroMessenger/i.test(navigator.userAgent)) document.getElementById("zalo").style.display = "block";
+// Ghi #mo vao dia chi: ghim luc nay -> bieu tuong mo thang app
+try { history.replaceState(null, "", location.pathname + location.search + "#mo"); } catch (e) {}
+</script>
+</body></html>

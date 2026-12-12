@@ -1,0 +1,21 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Người hướng dẫn – phòng tập</title><style>*{box-sizing:border-box}body{margin:0;font-family:Arial,"Microsoft JhengHei",sans-serif;background:#f3f5f8;color:#1b2a41}
+.dau{background:#1F3A68;color:#fff;padding:14px 16px;text-align:center}.dau img{height:34px;background:#fff;border-radius:6px;padding:3px 6px}
+.dau h1{font-size:22px;margin:8px 0 2px}.dau p{margin:0;font-size:15px;opacity:.9}
+.khoi{background:#fff;margin:12px;border-radius:12px;padding:14px;box-shadow:0 1px 4px rgba(0,0,0,.08)}
+h2{font-size:20px;margin:0 0 4px;color:#1F3A68}.mo{color:#666;font-size:15px;margin:2px 0 10px}
+a.nut{display:block;text-decoration:none;background:#1F3A68;color:#fff;font-weight:bold;font-size:19px;text-align:center;padding:15px;border-radius:10px;margin:8px 0}
+a.nut small{display:block;font-weight:normal;font-size:14px;opacity:.9}a.vien{background:#fff;color:#1F3A68;border:2px solid #1F3A68}
+.luoi{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.luoi a{display:block;text-decoration:none;border:2px solid #1F3A68;color:#1F3A68;border-radius:9px;padding:8px 4px;text-align:center;font-size:13px}
+.luoi a b{display:block;font-size:22px}.luoi4{grid-template-columns:repeat(4,1fr)}
+.do{background:#FDECEC;border-left:5px solid #C1272D;padding:10px 12px;border-radius:8px;font-size:15px}</style></head><body>
+<div class="dau"><img src="logo.jpg" alt=""><h1>NGƯỜI HƯỚNG DẪN · 講師</h1><p>Chỉ Linh, Dương, chị Trang dùng</p></div>
+<div class="khoi"><h2>Phòng tập đang có</h2><div id="dem" style="font-size:18px;line-height:1.7">…</div></div>
+<div class="khoi"><h2>Trước buổi dạy</h2><p class="mo">Xóa hết đơn tập cũ của cả lớp, rồi tạo sẵn vài đơn mẫu để mọi người có cái duyệt ngay.</p>
+<a class="nut" href="#" onclick="if(confirm('Xóa hết đơn, phiếu, báo tắt điện trong phòng tập của cả lớp?')){TAPCHUNG.xoaHet();setTimeout(function(){TAPMAY.taoMau();alert('Đã làm lại và tạo đơn mẫu.')},800)}return false">LÀM LẠI + TẠO ĐƠN MẪU</a>
+<a class="nut vien" href="#" onclick="if(confirm('Xóa hết, không tạo mẫu?')){TAPCHUNG.xoaHet();alert('Đã xóa hết.')}return false">CHỈ XÓA HẾT</a></div>
+<div class="khoi"><a class="nut vien" href="vi.html">Trang tiếng Việt</a><a class="nut vien" href="zh.html">Trang tiếng Trung</a></div>
+<script src="du-lieu.js"></script><script src="chung.js"></script>
+<script>function ve(){var d=TAPCHUNG.ds("don/"),p=TAPCHUNG.ds("pc/"),t=TAPCHUNG.ds("atd/tat/");
+function c(a,f){return a.filter(f).length}
+document.getElementById("dem").innerHTML="Đơn nghỉ: <b>"+d.length+"</b> (chờ duyệt "+c(d,function(x){return x.tt=="CHO_DUYET"})+", xong "+c(d,function(x){return x.tt=="CHO_NS"})+", không duyệt "+c(d,function(x){return x.tt=="TU_CHOI"})+")<br>Phiếu quên chấm: <b>"+c(p,function(x){return x.loai=="BS"})+"</b> · Phiếu tăng ca: <b>"+c(p,function(x){return x.loai=="TC"})+"</b><br>Khu đã báo tắt điện: <b>"+t.length+"</b><br><span class=mo>Phòng: "+TAPCHUNG.phong+" · "+(TAPCHUNG.ok()?"đã nối":"đang nối…")+"</span>"}
+TAPCHUNG.nghe(ve);setInterval(ve,2000);ve();</script></body></html>

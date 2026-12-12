@@ -121,7 +121,7 @@ function sang3(){if(!G.ly_do_ma){alert("Chọn lý do nghỉ");return}if(G.ly_do
  $("tom-tat").innerHTML="📅 <b>"+esc($("tom-ngay").textContent.replace("📅 ",""))+"</b> – "+esc(chu("buoi"))+"<br>🏷 "+esc(chu("loai"))+"<br>💬 "+esc(chu("ly_do_ma"))+($("ly_do").value.trim()?": "+esc($("ly_do").value.trim()):"");hien("v3")}
 function guiDon(){$("nut-gui").disabled=true;var g={tu:G.tu,den:G.den,buoi:G.buoi,loai:G.loai,ly_do_ma:G.ly_do_ma,ly_do:$("ly_do").value.trim()};
  google.script.run.withSuccessHandler(function(r){$("nut-gui").disabled=false;if(!r.ok){alert(r.loi);return}
- themDangGui({kieu:"don",tu:g.tu,den:g.den,buoi:g.buoi,loai:g.loai});$("bao4").innerHTML='<div class="tot">✅ Đã gửi đơn. Đơn hiện ở dưới với dòng "đang ghi nhận" — khoảng 5 phút sau mở lại để xem đang chờ ai duyệt.</div>';hien("v4");veDon()}).guiDn(MA,CC,g)}
+ themDangGui({kieu:"don",tu:g.tu,den:g.den,buoi:g.buoi,loai:g.loai});$("bao4").innerHTML='<div class="tot">✅ Đã gửi đơn. Bản tập: đơn tới người duyệt ngay. (Bản thật: khoảng 5 phút sau mới thấy đang chờ ai.)</div>';hien("v4");veDon()}).guiDn(MA,CC,g)}
 var LOAI_TEN={F:"Phép năm",N:"Việc riêng có lương",B:"Ốm",PKL:"Không lương",TS:"Thai sản"};
 function veDangGui(){var g=(DL&&DL.dang_gui)||[];if(!g.length)return"";
  return g.map(function(x){var ten=x.kieu==="don"?"📨 <b>"+esc(dd(x.tu))+(x.den!==x.tu?" → "+esc(dd(x.den)):"")+"</b>"+(x.loai&&LOAI_TEN[x.loai]?" · "+esc(LOAI_TEN[x.loai]):"")+(x.buoi&&x.buoi!=="CA"?" · nửa ngày":""):(x.kieu==="huy"?"📨 Yêu cầu <b>hủy đơn</b>":"📨 Đề nghị <b>sửa đơn</b>");

@@ -203,7 +203,7 @@
         if (d.loai == "F" && d.so_ngay > 8) canh.push(zh ? "年假不足（剩8天）" : "Không đủ phép (còn 8 ngày)");
         return {id: d.id, ten: n.ten, ma: d.ma, nhom: n.nhom, ten_zh: (n.ten_zh || "") + (c.ai == "HW" ? (n.ten_zh ? " · " : "") + "黃經理審核 · Harry duyệt" : ""),
           tu: dm(d.tu), den: dm(d.den), so_ngay: d.so_ngay, buoi: d.buoi == "SANG" ? (zh ? "上午" : "sáng") : (d.buoi == "CHIEU" ? (zh ? "下午" : "chiều") : ""),
-          loai: zh ? LOAI_ZH[d.loai] : LOAI_VI[d.loai], ly_do: ld + (d.ly_do && ld ? " – " : "") + (zh && d.ly_do && !n.zh ? "" : d.ly_do),
+          loai: zh ? LOAI_ZH[d.loai] : LOAI_VI[d.loai], ly_do: (zh && d.ly_do && !n.zh) ? (ld || "見原文") : (ld + (d.ly_do && ld ? " – " : "") + d.ly_do),
           goc: zh && d.ly_do && !n.zh ? d.ly_do : "", con: 8, cu: [], canh: canh, dx: d.dx, bu: false, tt_luc: tt ? tt.luc : ""};
       });
     var P = p.pc || {}; p.pc = P;
@@ -299,7 +299,7 @@
   };
   function mk() { var h = null, p, o = {withSuccessHandler: function (f) { h = f; return p; }, withFailureHandler: function () { return p; }};
     return p = new Proxy(o, {get: function (t, k) { if (k in t) return t[k];
-      return function () { var a = arguments, r = MOCK[k] ? MOCK[k].apply(null, a) : {ok: true}, f = h; setTimeout(function () { f && f(r); }, 150); }; }}); }
+      return function () { var a = arguments, r = MOCK[k] ? MOCK[k].apply(null, a) : {ok: true}, f = h; setTimeout(function () { f && f(r); }, 40); }; }}); }
   W.google = {script: {}}; Object.defineProperty(W.google.script, "run", {get: mk});
 
   var Q = new URLSearchParams(location.search), CHO = false;

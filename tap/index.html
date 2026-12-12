@@ -1,17 +1,23 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BẢN TẬP – Đơn nghỉ, phiếu công online</title>
+<title>BẢN TẬP – Đơn nghỉ, phiếu công, tắt điện</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f4f6f8;color:#222;font-size:17px}
 .w{max-width:520px;margin:auto;padding:14px}
 .tap{background:#c62828;color:#fff;text-align:center;font-weight:bold;padding:10px;border-radius:8px;font-size:18px}
-h2{font-size:19px;margin:22px 0 8px}
+h2{font-size:19px;margin:24px 0 8px}
 a.b{display:block;background:#1565c0;color:#fff;text-decoration:none;padding:15px;border-radius:10px;margin:8px 0;font-weight:bold;font-size:18px}
 a.b small{display:block;font-weight:normal;font-size:15px;margin-top:4px}
+a.v{background:#2e7d32}a.c{background:#6d4c41}
+.khu{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.khu a{background:#fff;border:2px solid #1565c0;color:#1565c0;text-decoration:none;border-radius:10px;padding:10px 8px;font-size:15px;font-weight:bold}
+.khu a span{display:block;font-weight:normal;color:#444;font-size:14px}
 .g{background:#fff;border-radius:8px;padding:10px 12px;line-height:1.5}
 .zh{color:#555;font-size:15px}
 </style></head><body><div class="w">
-<div class="tap">BẢN TẬP · 练习版<br><span style="font-weight:normal;font-size:15px">Tên, mã ở đây đều là giả. Bấm gì cũng không vào phép, không vào công thật.</span></div>
+<div class="tap">BẢN TẬP · 练习版<br><span style="font-weight:normal;font-size:15px">Tên, mã ở đây đều là giả. Bấm gì cũng không vào phép, không vào công, không báo tắt điện thật.</span></div>
+
+<a class="b c" href="huong-dan.html">Xem slide hướng dẫn<small>Có khung điện thoại bấm thử ngay trên slide</small></a>
 
 <h2>1. Tập làm người lao động (xin nghỉ)</h2>
 <a class="b" href="DonNghi.html">Mở trang xin nghỉ<small>Gõ mã nhân viên: <b>8</b> &nbsp;·&nbsp; 4 số CCCD: gõ số nào cũng được</small></a>
@@ -29,6 +35,28 @@ a.b small{display:block;font-weight:normal;font-size:15px;margin-top:4px}
 <a class="b" href="DuyetDon.html?d=chuquan3">Trang duyệt của chủ quản (tiếng Trung)<small class="zh">主管审批页面 · 密码 <b>1234</b> · 有1张假单</small></a>
 <a class="b" href="DonNghi.html">Cán bộ nước ngoài tự xin nghỉ<small>Mã nhân viên: <b>1</b> · 员工编号输入 <b>1</b></small></a>
 
-<div class="g" style="margin-top:20px">Tập xong, tải lại trang (kéo xuống hoặc bấm F5) là dữ liệu về như cũ, tập lại thoải mái.<br>
-Khi dùng thật từ 01/01/2027, phòng Nhân sự sẽ gửi link và mã riêng cho từng người.</div>
+<h2 id="tatdien">4. Tập tắt điện cuối ngày</h2>
+<div class="g">Ngoài xưởng thì quét tem QR dán ở khu. Ở đây bấm tên khu là giống như vừa quét mã.</div>
+<p style="margin:10px 0 4px"><b>Người trực: chọn khu của mình</b></p>
+<div class="khu">
+<a href="TatDien.html?v=tat&k=1">Khu 1<span>Xưởng may 1</span></a>
+<a href="TatDien.html?v=tat&k=2">Khu 2<span>Xưởng may 2</span></a>
+<a href="TatDien.html?v=tat&k=3">Khu 3<span>Phòng lập trình</span></a>
+<a href="TatDien.html?v=tat&k=4">Khu 4<span>Phòng mẫu</span></a>
+<a href="TatDien.html?v=tat&k=5">Khu 5<span>Cắt vải, dập cắt</span></a>
+<a href="TatDien.html?v=tat&k=6">Khu 6<span>Laser + gia công</span></a>
+<a href="TatDien.html?v=tat&k=7">Khu 7<span>Phòng in</span></a>
+<a href="TatDien.html?v=tat&k=8">Khu 8<span>Thành phẩm, đóng gói</span></a>
+<a href="TatDien.html?v=tat&k=9">Khu 9<span>Kho (đang tăng ca)</span></a>
+<a href="TatDien.html?v=tat&k=10">Khu 10<span>QC-QA</span></a>
+<a href="TatDien.html?v=tat&k=11">Khu 11<span>Văn phòng</span></a>
+<a href="TatDien.html?v=tat&k=12">Khu 12<span>Nhà ăn</span></a>
+<a href="TatDien.html?v=tat&k=13">Khu 13<span>Tủ điện, máy nén khí</span></a>
+</div>
+<a class="b" href="TatDien.html?v=bv">Bảo vệ: vòng kiểm tối<small>Bấm đủ 13 khu, cố ý để 1 khu đỏ để tập chụp ảnh + ghi chú</small></a>
+<a class="b v" href="TatDien.html?v=tt">Trang trạng thái (quản lý xem)<small>Làm xong bên người trực / bảo vệ thì mở trang này xem ô đổi màu</small></a>
+<a class="b c" href="tem-tap.html">Tem QR tập để in<small>13 khu + bảo vệ + trạng thái. Chỉ dùng trong buổi tập</small></a>
+
+<div class="g" style="margin-top:20px">Tập xong: đơn nghỉ thì tải lại trang là về như cũ. Tắt điện thì bấm nút <b>"Làm lại từ đầu"</b> trên thanh đỏ.<br>
+Link và mã thật: phòng Nhân sự gửi riêng từng người sau khi đã tập được.</div>
 </div></body></html>

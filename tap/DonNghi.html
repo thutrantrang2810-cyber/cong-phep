@@ -102,7 +102,7 @@ input,textarea{width:100%;padding:12px;font-size:20px;border:2px solid var(--vie
 <script>
 var LY_DO=[["VIEC_RIENG","🙋","Việc riêng"],["OM","🤒","Ốm"],["CON_OM","👶","Con ốm"],["KHAM_BENH","🏥","Đi khám / chữa bệnh"],["KHAM_THAI","🤰","Khám thai"],["GIA_DINH","🏠","Việc gia đình"],["VE_QUE","🚌","Về quê"],["CHAM_CON","🧒","Đưa đón / chăm con"],["GIAY_TO","📄","Làm giấy tờ"],["CUOI","💍","Cưới"],["TANG","🕯","Tang"],["NHA_CUA","🔨","Sửa / chuyển nhà"],["HOC_THI","📚","Đi học / thi"],["KHAC","➕","Lý do khác"]];
 var LY_DO_SUA=[["DI_LAM","Đi làm bình thường"],["XONG_SOM","Việc riêng đã xong sớm"],["NUA_NGAY","Chỉ nghỉ nửa ngày"],["KHAC","Lý do khác"]],THU=["Chủ nhật","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"],S={};
-var TT={CHO_DUYET:"Đang chờ duyệt",CHO_NS:"Chờ nhân sự vào phép",HOAN_TAT:"HOÀN TẤT – đã vào phép",TU_CHOI:"Bị từ chối",HUY:"Đã hủy"};
+var TT={CHO_DUYET:"⏳ Đang chờ duyệt",CHO_NS:"✅ Đã duyệt xong – chờ nhân sự vào phép",HOAN_TAT:"✅ Đã duyệt xong – đã vào phép",TU_CHOI:"❌ Không được duyệt",HUY:"Đã hủy"};
 var $=function(i){return document.getElementById(i)},DL=null,MA="",CC="",G={buoi:"CA",loai:"F",ly_do_ma:"",tu:"",den:""};
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function hien(id){["v0","v1","v2","v3","v4","v5","v6"].forEach(function(x){$(x).classList.toggle("an",x!==id)});window.scrollTo(0,0)}
@@ -126,14 +126,19 @@ function sang3(){if(!G.ly_do_ma){alert("Chọn lý do nghỉ");return}if(G.ly_do
  $("tom-tat").innerHTML="📅 <b>"+esc($("tom-ngay").textContent.replace("📅 ",""))+"</b> – "+esc(chu("buoi"))+"<br>🏷 "+esc(chu("loai"))+"<br>💬 "+esc(chu("ly_do_ma"))+($("ly_do").value.trim()?": "+esc($("ly_do").value.trim()):"");hien("v3")}
 function guiDon(){$("nut-gui").disabled=true;var g={tu:G.tu,den:G.den,buoi:G.buoi,loai:G.loai,ly_do_ma:G.ly_do_ma,ly_do:$("ly_do").value.trim()};
  google.script.run.withSuccessHandler(function(r){$("nut-gui").disabled=false;if(!r.ok){alert(r.loi);return}
- $("bao4").innerHTML='<div class="tot">✅ Đã gửi đơn. Hệ thống ghi nhận trong vài phút — mở lại "Đơn của tôi" để xem đang chờ ai duyệt.</div>';hien("v4");veDon()}).guiDn(MA,CC,g)}
-function veDon(){var ds=(DL&&DL.don)||[];$("ds-don").innerHTML=ds.length?ds.map(function(d){
+ themDangGui({kieu:"don",tu:g.tu,den:g.den,buoi:g.buoi,loai:g.loai});$("bao4").innerHTML='<div class="tot">✅ Đã gửi đơn. Đơn hiện ở dưới với dòng "đang ghi nhận" — khoảng 5 phút sau mở lại để xem đang chờ ai duyệt.</div>';hien("v4");veDon()}).guiDn(MA,CC,g)}
+var LOAI_TEN={F:"Phép năm",N:"Việc riêng có lương",B:"Ốm",PKL:"Không lương",TS:"Thai sản"};
+function veDangGui(){var g=(DL&&DL.dang_gui)||[];if(!g.length)return"";
+ return g.map(function(x){var ten=x.kieu==="don"?"📨 <b>"+esc(dd(x.tu))+(x.den!==x.tu?" → "+esc(dd(x.den)):"")+"</b>"+(x.loai&&LOAI_TEN[x.loai]?" · "+esc(LOAI_TEN[x.loai]):"")+(x.buoi&&x.buoi!=="CA"?" · nửa ngày":""):(x.kieu==="huy"?"📨 Yêu cầu <b>hủy đơn</b>":"📨 Đề nghị <b>sửa đơn</b>");
+  return '<div class="the" style="border-color:#f0ad4e">'+ten+'<br><b>Đã gửi'+(x.luc?" lúc "+esc(x.luc):"")+' – hệ thống đang ghi nhận</b><br><span class="mo">Khoảng 5 phút nữa mở lại "Đơn của tôi" sẽ thấy đang chờ ai duyệt.</span></div>'}).join("")}
+function veDon(){var ds=(DL&&DL.don)||[],dg=veDangGui();$("ds-don").innerHTML=dg+(ds.length?ds.map(function(d){
  var b=d.buoc.map(function(x){return x.tt==="DUYET"?"✅ "+esc(x.ten)+" duyệt "+esc(x.luc):(x.tt==="TU_CHOI"?"❌ "+esc(x.ten)+" không duyệt: "+esc(x.ly_do):(x.ten===d.dang_cho?"⏳ <b>Đang chờ: "+esc(x.ten)+"</b>":"○ "+esc(x.ten)))}).join("<br>");
  return '<div class="the"><b>'+esc(d.tu)+(d.den!==d.tu?" → "+esc(d.den):"")+"</b> · "+esc(d.loai)+" · "+d.so_ngay+" ngày "+esc(d.buoi)+(d.bu?" · BÙ":(d.dx?" · ĐỘT XUẤT":""))+'<br><span class="mo">'+esc(d.so)+"</span><br>"+b+"<br><b>"+esc(TT[d.tt]||d.tt)+"</b>"+
  (d.de_nghi||[]).map(function(x){return "<br>"+(x.tt==="CHO"?"⏳ <b>Đề nghị "+esc(x.mo)+"</b> – chờ nhân sự duyệt":(x.tt==="DUYET"?"✅ Nhân sự đã duyệt: "+esc(x.mo):"❌ Nhân sự không duyệt đề nghị ("+esc(x.mo)+"): "+esc(x.ly_do_tc)))}).join("")+
  (d.ly_do_huy?'<br><span class="mo">'+esc(d.ly_do_huy)+"</span>":"")+
  (d.sua_duoc?'<button class="to-nut phu" style="padding:8px;font-size:16px" onclick="moSua('+d.id+')">✋ Tôi không nghỉ / nghỉ ít hơn</button>':(d.sua_loi?'<br><span class="mo">✋ '+esc(d.sua_loi)+"</span>":""))+
- (d.huy_duoc?'<button class="to-nut do-vien" style="padding:8px;font-size:16px" onclick="huy('+d.id+')">Hủy đơn</button>':"")+"</div>"}).join(""):'<p class="mo">Chưa có đơn nào.</p>'}
+ (d.huy_duoc?'<button class="to-nut do-vien" style="padding:8px;font-size:16px" onclick="huy('+d.id+')">Hủy đơn</button>':"")+"</div>"}).join(""):(dg?"":'<p class="mo">Chưa có đơn nào.</p>'))}
+function themDangGui(x){if(!DL)return;x.luc=new Date().toTimeString().slice(0,5);DL.dang_gui=(DL.dang_gui||[]).concat([x])}
 function chonNhom(n){n.querySelectorAll(".o").forEach(function(b){b.onclick=function(){n.querySelectorAll(".o").forEach(function(x){x.classList.remove("chon")});b.classList.add("chon");S[n.dataset.nhom]=b.dataset.v;if(n.dataset.nhom==="kieu"){$("s-bot").classList.toggle("an",b.dataset.v!=="BOT");$("s-nua").classList.toggle("an",b.dataset.v!=="NUA")}}})}
 function nhanNgay(x){var p=x.split("-"),t=new Date(+p[0],+p[1]-1,+p[2]);return THU[t.getDay()]+" "+dd(x)}
 function moSua(id){var d=(DL.don||[]).filter(function(x){return x.id===id})[0];if(!d)return;S={id:id};
@@ -151,8 +156,8 @@ function guiSua(){if(!S.kieu){alert("Chọn: hủy cả đơn / bớt ngày / đ
  if(S.kieu==="BOT"){g.ngay_bo=[].map.call(document.querySelectorAll(".s-bo:checked"),function(x){return x.value});if(!g.ngay_bo.length){alert("Tick ngày đi làm");return}}
  if(S.kieu==="NUA"){var r=document.querySelector('input[name="s-nua"]:checked');g.ngay_nua=r?r.value:"";if(!S.buoi_nghi){alert("Chọn buổi vẫn nghỉ");return}g.buoi_nghi=S.buoi_nghi}
  $("nut-sua").disabled=true;google.script.run.withSuccessHandler(function(r){$("nut-sua").disabled=false;if(!r.ok){alert(r.loi);return}
- $("bao4").innerHTML='<div class="tot">✅ Đã gửi đề nghị cho Nhân sự — vài phút sau mở lại "Đơn của tôi" để xem.</div>';hien("v4")}).guiDn(MA,CC,g)}
-function huy(id){if(!confirm("Hủy đơn này?"))return;google.script.run.withSuccessHandler(function(r){$("bao4").innerHTML=r.ok?'<div class="tot">Đã gửi yêu cầu hủy — vài phút sau hệ thống cập nhật.</div>':'<div class="loi">'+esc(r.loi)+'</div>'}).guiDn(MA,CC,{huy:id})}
+ themDangGui({kieu:"sua",id:S.id});$("bao4").innerHTML='<div class="tot">✅ Đã gửi đề nghị cho Nhân sự — vài phút sau mở lại "Đơn của tôi" để xem.</div>';hien("v4");veDon()}).guiDn(MA,CC,g)}
+function huy(id){if(!confirm("Hủy đơn này?"))return;google.script.run.withSuccessHandler(function(r){if(r.ok){themDangGui({kieu:"huy",id:id});veDon()}$("bao4").innerHTML=r.ok?'<div class="tot">Đã gửi yêu cầu hủy — vài phút sau hệ thống cập nhật.</div>':'<div class="loi">'+esc(r.loi)+'</div>'}).guiDn(MA,CC,{huy:id})}
 /* ---- phieu bo sung cong / tang ca (07/12/2026) ---- */
 var TTP={CHO_DUYET:"Đang chờ ký",CHO_XN:"Chờ nhân sự",CHO_CHI:"Chờ nhân sự",HOAN_TAT:"HOÀN TẤT",TU_CHOI:"Không duyệt",HUY:"Đã hủy"},BS={};
 function vePc(){var P=DL.pc;if(!P){$("pc-ghi").innerHTML='<p class="mo">Tổ chưa dùng phiếu online.</p>';return}
@@ -193,7 +198,7 @@ var ZH={"Đơn xin nghỉ":"请假单","Mã nhân viên":"员工编号","4 số 
 "Vì sao nghỉ?":"请假原因？","Nói thêm / gõ thêm (nếu cần)":"补充说明（如需要）","🎤 BẤM ĐỂ NÓI LÝ DO":"🎤 语音输入原因","↩ QUAY LẠI":"↩ 返回",
 "Việc riêng":"私事","Con ốm":"孩子生病","Đi khám / chữa bệnh":"看病／治疗","Khám thai":"产检","Việc gia đình":"家事","Về quê":"回老家","Đưa đón / chăm con":"接送／照顾孩子","Làm giấy tờ":"办理证件","Cưới":"婚礼","Tang":"丧事","Sửa / chuyển nhà":"修房／搬家","Đi học / thi":"上学／考试","Lý do khác":"其他原因",
 "Bước 3/3 · Kiểm tra rồi gửi":"第3/3步 · 确认后提交","✅ GỬI ĐƠN":"✅ 提交请假单","↩ SỬA LẠI":"↩ 修改","📋 Đơn của tôi":"📋 我的请假单","➕ XIN NGHỈ MỚI":"➕ 新请假","Chưa có đơn nào.":"暂无请假单。",
-"Đang chờ duyệt":"审批中","Chờ nhân sự vào phép":"待人事登记","HOÀN TẤT – đã vào phép":"完成 – 已登记","Bị từ chối":"已驳回","Đã hủy":"已取消","Hủy đơn":"取消请假单","Hủy đơn này?":"取消此请假单？",
+"Đang chờ duyệt":"审批中","Chờ nhân sự vào phép":"待人事登记","HOÀN TẤT – đã vào phép":"完成 – 已登记","Bị từ chối":"已驳回","⏳ Đang chờ duyệt":"⏳ 审批中","✅ Đã duyệt xong – chờ nhân sự vào phép":"✅ 已审批完成 – 待人事登记","✅ Đã duyệt xong – đã vào phép":"✅ 已审批完成 – 已登记","❌ Không được duyệt":"❌ 未获批准","📨 Yêu cầu":"📨 申请","hủy đơn":"取消请假单","📨 Đề nghị":"📨 申请","sửa đơn":"修改请假单"," · nửa ngày":" · 半天","Phép năm":"年假","Việc riêng có lương":"有薪事假","Ốm":"病假","Không lương":"无薪假","Thai sản":"产假","Khoảng 5 phút nữa mở lại \"Đơn của tôi\" sẽ thấy đang chờ ai duyệt.":"约 5 分钟后重新打开“我的请假单”即可看到待谁审批。","✅ Đã gửi đơn. Đơn hiện ở dưới với dòng \"đang ghi nhận\" — khoảng 5 phút sau mở lại để xem đang chờ ai duyệt.":"✅ 已提交。请假单显示在下方（系统登记中），约 5 分钟后重新打开即可看到待谁审批。","Đã hủy":"已取消","Hủy đơn":"取消请假单","Hủy đơn này?":"取消此请假单？",
 "Đã gửi yêu cầu hủy — vài phút sau hệ thống cập nhật.":"已提交取消申请，几分钟后系统更新。",
 "✅ Đã gửi đơn. Hệ thống ghi nhận trong vài phút — mở lại \"Đơn của tôi\" để xem đang chờ ai duyệt.":"✅ 已提交。系统几分钟内记录，请重新打开“我的请假单”查看审批进度。",
 "✋ Tôi không nghỉ / nghỉ ít hơn":"✋ 我没有请假／请假天数减少","Bạn muốn:":"您要：","Tick ngày bạn ĐI LÀM (không nghỉ):":"勾选您上班（未请假）的日期：","Ngày nào chỉ nghỉ nửa ngày?":"哪天只请半天？","Vẫn nghỉ buổi nào?":"仍请哪个时段？",
@@ -219,7 +224,7 @@ var ZHP=[["Đang ghi nghỉ: ","目前登记请假："],["phòng Nhân sự đã
 ["ĐỘT XUẤT","临时"],["TRỄ HẠN","逾期"],[" · vào "," · 进 "],[" · ra "," · 出 "],[" duyệt "," 批准 "],[" ký "," 签核 "],["Không thấy đơn.","找不到请假单。"],["Mã không còn đúng.","编号或密码不正确。"]];
 (function(){var k={};for(var x in ZH)k[x.trim()]=ZH[x];ZH=k})();
 var THU_ZH={"2":"星期一","3":"星期二","4":"星期三","5":"星期四","6":"星期五","7":"星期六"};
-var ZHR=[[/Chủ nhật/g,"星期日"],[/Thứ ([2-7])/g,function(_m,d){return THU_ZH[d]}],[/(\d+(?:[.,]\d+)?) ngày/g,"$1 天"],[/(\d+(?:[.,]\d+)?) giờ/g,"$1 小时"],[/ · BÙ\b/g," · 补单"]];
+var ZHR=[[/Đã gửi lúc (.+?) – hệ thống đang ghi nhận/g,"已于 $1 提交 – 系统登记中"],[/Đã gửi – hệ thống đang ghi nhận/g,"已提交 – 系统登记中"],[/Chủ nhật/g,"星期日"],[/Thứ ([2-7])/g,function(_m,d){return THU_ZH[d]}],[/(\d+(?:[.,]\d+)?) ngày/g,"$1 天"],[/(\d+(?:[.,]\d+)?) giờ/g,"$1 小时"],[/ · BÙ\b/g," · 补单"]];
 var LANG=null;try{LANG=localStorage.getItem("dn_lang")}catch(e){}
 var LANG_TAY=!!LANG;if(!LANG)LANG=(navigator.language||"").toLowerCase().indexOf("zh")===0?"zh":"vi";
 function dichChu(s){if(LANG!=="zh"||s==null)return s;s=String(s);var t=s.trim();if(!t)return s;if(ZH.hasOwnProperty(t))return s.replace(t,ZH[t]);

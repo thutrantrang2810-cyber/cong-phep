@@ -49,6 +49,7 @@ label{display:block;margin:6px 0}input[type=tel],input[type=text]{width:100%;pad
 .cach{display:flex;gap:8px;margin:4px 0 10px}.cach button{flex:1;font-size:18px;font-weight:bold;padding:10px 4px;border:2px solid var(--lam);border-radius:10px;background:#fff;color:var(--lam)}.cach button.on,.chip button.on{background:var(--lam);color:#fff}
 .chip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.chip button{font-size:17px;font-weight:bold;padding:6px 12px;border:1px solid var(--lam);border-radius:18px;background:#fff;color:var(--lam)}
 .nv-tc{border:1px solid #ddd;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:19px}.nv-tc .zh{margin-left:36px;font-size:18px;color:#333}.nv-tc .o-gio,.nv-tc .o-kh{margin-left:36px;margin-top:6px}
+.nv-tc.tat .o-gio,.nv-tc.tat .o-kh{display:none!important}.nv-tc.tat{opacity:.6}
 .tong{background:#eef5ff;border-radius:8px;padding:8px 10px;margin-top:8px;font-weight:bold;font-size:18px}
 .nhieu{display:flex;gap:10px;align-items:center;background:#eef5ff;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:18px;font-weight:bold}.nhieu .to-nut{margin:0;flex:1;font-size:17px}
 .chon-pc{display:inline-flex;align-items:center;gap:6px;font-size:17px;font-weight:bold;color:var(--lam);margin:0 0 4px}.chon-pc input,.nhieu input{width:26px;height:26px}
@@ -118,7 +119,7 @@ function vePc(){var P=DL.pc;if(!P){$("pc").innerHTML="";$("tab").innerHTML="";$(
  veTab(P);if(TAB=="don"){$("pc").innerHTML="";return}
  var THE=P.the.filter(function(t){return (t.loai=="BS")==(TAB=="bs")});
  var h='<div class="muc">'+(TAB=="bs"?T.tieu_bs:T.tieu_tc)+' ('+THE.length+')</div>'+(P.loi?'<div class="loi">⚠ '+esc(P.loi)+'</div>':"");
- NHIEU=!P.to&&THE.length>=2;
+ NHIEU=THE.length>=2&&(!P.to||TAB=="bs");
  if(NHIEU)h+='<div class="nhieu"><label style="margin:0"><input type="checkbox" id="chon-het" checked onchange="chonHet(this.checked)"> '+(DL.zh?"全選":"Chọn tất cả")+'</label><button class="to-nut" id="nut-nhieu" onclick="duyetNhieu()"></button></div>';
  h+=THE.map(function(t){var tc=DL.ly_do_tc.map(function(x){return '<label><input type="radio" name="ptc'+t.id+'" value="'+x[0]+'"> '+esc(x[1])+'</label>'}).join("");
   var nd=(t.tre?'<span class="nhan">'+T.tre+'</span> ':"")+(t.dx?'<span class="nhan">'+T.dx+'</span>':"")+'<div style="font-size:19px;font-weight:bold">'+(t.loai=="BS"?T.bs:T.tc)+' · '+esc(t.ngay)+'</div><span class="mo">'+esc(t.so)+' · '+esc(t.nhom)+'</span>';
@@ -148,7 +149,7 @@ function veLapTo(P){var h='<div class="muc">⏱ Lập phiếu tăng ca tổ</div
  h+='<label>Cách ghi giờ</label><div class="cach"><button id="c-gio" onclick="doiCach(\'gio\')">Số giờ</button><button id="c-kh" onclick="doiCach(\'kh\')">Từ … đến …</button></div>';
  h+='<div class="hang" style="align-items:center"><span>Bắt đầu từ: <input type="text" id="l-tu" value="16:00" oninput="apChung()" style="width:80px;padding:6px;font-size:18px"><span class="o-kh"> → <input type="text" id="l-den" value="18:00" oninput="apChung()" style="width:80px;padding:6px;font-size:18px"></span></span></div>';
  h+='<div class="o-gio"><p class="mo">Bấm 1 lần cho cả tổ, sửa riêng từng người nếu khác:</p><div class="chip">'+CHIP.map(function(g){return '<button onclick="chonGio(0,'+g+')">'+g.toString().replace(".",",")+'h</button>'}).join("")+'</div></div>';
- h+='<p class="mo">Bỏ tick người không tăng ca.</p>'+P.to.map(function(x){var id=x[0];
+ h+='<label>Người tăng ca</label><div class="cach"><button onclick="chonTo(true)">☑ Chọn cả tổ</button><button onclick="chonTo(false)">☐ Bỏ chọn hết</button></div><p class="mo">Cả tổ tăng ca: bấm Chọn cả tổ. Vài người: bấm Bỏ chọn hết rồi tick từng người.</p>'+P.to.map(function(x){var id=x[0];
   return '<div class="nv-tc" id="r'+id+'"><label style="margin:0;display:flex;align-items:center"><input type="checkbox" class="l-nv" value="'+id+'" checked onchange="tong()" style="width:28px;height:28px;margin-right:8px"> <b>'+esc(x[1])+'</b>&nbsp;<span class="mo">'+esc(x[2])+'</span></label>'+(x[5]?'<div class="zh">'+esc(x[5])+'</div>':"")
   +'<div class="o-gio chip">'+CHIP.map(function(g){return '<button data-g="'+g+'" onclick="chonGio('+id+','+g+')">'+g.toString().replace(".",",")+'h</button>'}).join("")+'<input type="text" id="lg'+id+'" class="l-gio" placeholder="giờ" oninput="tong()" style="width:64px;padding:6px;font-size:17px"></div>'
   +'<div class="o-kh"><input type="text" id="lt'+id+'" class="l-tu" value="'+(x[3]||"16:00")+'" oninput="tong()" style="width:72px;padding:6px;font-size:17px"> → <input type="text" id="ld'+id+'" class="l-den" value="'+(x[4]||"18:00")+'" oninput="tong()" style="width:72px;padding:6px;font-size:17px"> <b id="lk'+id+'"></b></div></div>'}).join("");
@@ -175,19 +176,20 @@ function duyetNhieu(){var ids=[].map.call(document.querySelectorAll(".pc-chon:ch
  guiPcDd({viec:"duyet_nhieu",ds:ds},DL.zh?L.zh.da:L.vi.da);DL.pc.the=DL.pc.the.filter(function(t){return ids.indexOf(String(t.id))<0});vePc()}
 function tuChoiPc(id){var c=document.querySelector('input[name="ptc'+id+'"]:checked'),them=$("pthem"+id).value.trim();if(!c&&!them){alert((DL.zh?LP.zh:LP.vi).chon);return}
  guiPcDd({viec:"tu_choi",id:id,ly_do_tc:c?c.value:"",ly_do_them:them},DL.zh?L.zh.da:L.vi.da);boThe(id)}
-function apChung(){var t=$("l-tu").value,d=$("l-den").value;document.querySelectorAll(".l-tu").forEach(function(x){x.value=t});document.querySelectorAll(".l-den").forEach(function(x){x.value=d});tong()}
+function apChung(){var t=$("l-tu").value,d=$("l-den").value;document.querySelectorAll(".l-nv").forEach(function(c){if(!c.checked)return;$("lt"+c.value).value=t;$("ld"+c.value).value=d});tong()}
 var CHIP=[1,1.5,2,2.5,3],CACH="gio";
 function phut(t){var m=/^(\d{1,2})[:h.]?(\d{2})?$/.exec((t||"").trim());return m?(+m[1])*60+(+(m[2]||0)):null}
 function hhmm(n){n=((n%1440)+1440)%1440;return ("0"+Math.floor(n/60)).slice(-2)+":"+("0"+n%60).slice(-2)}
 function soGio(t){var g=Number(String(t||"").replace(",",".").replace(/h$/i,""));return isFinite(g)&&g>0?g:null}
 function doiCach(c){CACH=c;document.querySelectorAll(".o-gio").forEach(function(x){x.style.display=c=="gio"?"":"none"});document.querySelectorAll(".o-kh").forEach(function(x){x.style.display=c=="kh"?"":"none"});
  if($("c-gio")){$("c-gio").className=c=="gio"?"on":"";$("c-kh").className=c=="kh"?"on":""}tong()}
-function chonGio(id,g){[].forEach.call(document.querySelectorAll(id?"#lg"+id:".l-gio"),function(x){x.value=String(g).replace(".",",")});tong()}
+function chonGio(id,g){[].forEach.call(document.querySelectorAll(id?"#lg"+id:".l-gio"),function(x){if(!id&&!$("r"+x.id.slice(2)).querySelector(".l-nv").checked)return;x.value=String(g).replace(".",",")});tong()}
+function chonTo(v){document.querySelectorAll(".l-nv").forEach(function(x){x.checked=v});tong()}
 function gioDong(id){if(CACH=="gio")return soGio($("lg"+id).value);var a=phut($("lt"+id).value),b=phut($("ld"+id).value);if(a==null||b==null)return null;if(b<a)b+=1440;return Math.floor((b-a)/30)/2}
 function tong(){var n=0,t=0;document.querySelectorAll(".l-nv").forEach(function(x){var id=x.value,g=gioDong(id),v=g==null?"":String(g).replace(".",",");
   if($("lk"+id))$("lk"+id).textContent=v?"= "+v+"h":"";
   [].forEach.call(document.querySelectorAll("#r"+id+" .chip button"),function(b){b.className=CACH=="gio"&&Number(b.getAttribute("data-g"))===soGio($("lg"+id).value)?"on":""});
-  if(x.checked){n++;t+=g||0}});
+  $("r"+id).classList.toggle("tat",!x.checked);if(x.checked){n++;t+=g||0}});
  if($("l-tong"))$("l-tong").textContent=n+" người · tổng "+String(t).replace(".",",")+" giờ"}
 function lapTo(){var ly=$("l-ly").value.trim(),ng=$("l-ngay").value.trim(),bd=phut($("l-tu").value),loi=[];if(!ly){alert("Ghi lý do tăng ca");return}
  var ds=[].map.call(document.querySelectorAll(".l-nv:checked"),function(x){var id=x.value,tu,den;

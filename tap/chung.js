@@ -11,6 +11,8 @@
   try { ST = JSON.parse(localStorage.getItem(KHO)) || {}; } catch (e) {}
   var NGHE = [], ws = null, OK = false, HANG = [], BUF = new Uint8Array(0), PING = null, DA_NHAN = false;
   var TE = new TextEncoder(), TD = new TextDecoder();
+  /* 12/12/2026: may chu cong cong khong con giu tin cu -> may vao sau hoi, may dang mo gui lai du lieu */
+  var TOI = Math.random().toString(36).slice(2, 10), HEN_TRA = null;
 
   function luuKho() { try { localStorage.setItem(KHO, JSON.stringify(ST)); } catch (e) {} }
   var henBao = null, khoaBao = {};
@@ -51,9 +53,14 @@
       PING = setInterval(function () { guiWs(new Uint8Array([0xC0, 0])); }, 25000);
       HANG.splice(0).forEach(function (x) { dang(x[0], x[1]); });
       setTimeout(function () { DA_NHAN = true; bao("*"); }, 900);
+      setTimeout(function () { guiWs(goi(0x30, chuoi(GOC + "_hoi").concat(Array.from(TE.encode(JSON.stringify({id: TOI})))))); }, 300);
     } else if (k == 3) {
       var l = (p[0] << 8) | p[1], tp = TD.decode(p.slice(2, 2 + l)), q = (t >> 1) & 3, j = 2 + l + (q ? 2 : 0);
       var body = TD.decode(p.slice(j)), key = tp.slice(GOC.length);
+      if (key == "_hoi") { var h; try { h = JSON.parse(body); } catch (e) { return; }
+        if (h && h.id != TOI && Object.keys(ST).length && !HEN_TRA)
+          HEN_TRA = setTimeout(function () { HEN_TRA = null; Object.keys(ST).forEach(function (k) { dang(k, ST[k]); }); }, 200 + Math.random() * 800);
+        return; }
       if (!body) { if (key in ST) { delete ST[key]; luuKho(); bao(key); } return; }
       var v; try { v = JSON.parse(body); } catch (e) { return; }
       if (JSON.stringify(ST[key]) !== body) { ST[key] = v; luuKho(); bao(key); }

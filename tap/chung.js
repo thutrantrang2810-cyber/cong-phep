@@ -252,6 +252,13 @@
       return {ok: true};
     }
     var v = goi.pc || {};
+    if (v.viec == "duyet_nhieu") {
+      (v.ds || []).forEach(function (it) { var x = C.lay("pc/" + it.id); if (!x) return;
+        (x.dong || []).forEach(function (d) { var s = (it.sua || {})[d.id];
+          if (s) { d.duyet = s[1] ? 0 : (s[0] != null ? Number(s[0]) : d.gio); d.ly_do_bo = s[2]; } else if (d.duyet == null) d.duyet = d.gio; });
+        if (kyBuoc(x, vt, false, "")) C.ghi("pc/" + x.id, x); });
+      return {ok: true};
+    }
     if (v.viec == "duyet" || v.viec == "tu_choi") {
       var x = C.lay("pc/" + v.id); if (!x) return {ok: true};
       if (v.viec == "duyet" && x.dong) x.dong.forEach(function (d) { var s = (v.sua || {})[d.id];
@@ -267,7 +274,7 @@
       var dong = (v.dong || []).map(function (r, i) { var t = dsTo.filter(function (x) { return String(x[0]) == String(r[0]); })[0];
         var a = (r[1] || "16:00").split(":"), b = (r[2] || "18:00").split(":"), h = Math.round(((+b[0] * 60 + +b[1]) - (+a[0] * 60 + +a[1])) / 30) / 2;
         return {id: id * 100 + i, ma: t ? t[2] : "", tu: r[1], den: r[2], gio: h > 0 ? h : 0, yk: ""}; });
-      var b2 = [buoc("TT", TT), buoc("CQ", CQ)]; b2[0].tt = "DUYET"; b2[0].luc = "12/01 " + gio();
+      var b2 = [buoc("TT", TT), buoc("CQ", CQ), buoc("HW", HW)]; b2[0].tt = "DUYET"; b2[0].luc = "12/01 " + gio();
       C.ghi("pc/" + id, {id: id, so: "PTC-2027-" + String(id).slice(-4), loai: "TC", ngay: v.ngay || HOM_NAY, ly_do: v.ly_do, dong: dong, luc: gio(), tt: "CHO_DUYET", buoc: b2});
       return {ok: true};
     }

@@ -15,7 +15,7 @@ label{display:block;font-weight:bold;margin:12px 0 4px}
 input,textarea{width:100%;padding:12px;font-size:20px;border:2px solid var(--vien);border-radius:10px}
 .to-nut{display:block;width:100%;padding:16px;margin:10px 0;border:2px solid var(--xanh);border-radius:12px;background:var(--xanh);color:#fff;font-size:21px;font-weight:bold;text-align:center;cursor:pointer}
 .to-nut small{display:block;font-size:15px;font-weight:normal}.phu{background:#fff;color:var(--xanh)}.xanh{background:var(--la);border-color:var(--la)}.do-vien{background:#fff;color:var(--do);border-color:var(--do)}
-.hang{display:flex;gap:8px}.hang>*{flex:1}.luoi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cham-do{background:#c0392b;color:#fff;border-radius:12px;padding:0 9px;font-size:16px}.hang{display:flex;gap:8px}.hang>*{flex:1}.luoi{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .o{padding:14px 6px;font-size:17px;border:2px solid var(--vien);border-radius:12px;background:#fff;cursor:pointer}.o.chon{border-color:var(--xanh);background:var(--nhat);font-weight:bold}
 .phep{background:#e8f5e9;border:1px solid #a5d6a7;border-radius:10px;padding:10px;margin:6px 0 10px;font-size:18px}.phep b{font-size:22px;color:var(--la)}
 .ghi{background:#fff4cc;border:1px solid #e6c84f;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:16px;line-height:1.45}
@@ -45,7 +45,7 @@ input,textarea{width:100%;padding:12px;font-size:20px;border:2px solid var(--vie
 <label>Từ ngày</label><input type="date" id="o-tu"><label>Đến ngày</label><input type="date" id="o-den">
 <button class="to-nut" onclick="xongNgay()">TIẾP ➜</button></div>
 <button class="to-nut phu" onclick="hien('v4');veDon()">📋 ĐƠN CỦA TÔI</button>
-<button class="to-nut phu" id="nut-pc" onclick="vePc();hien('v6')">🕘 QUÊN CHẤM CÔNG / TĂNG CA</button></div></div>
+<div id="nut-pc"><button class="to-nut phu" onclick="moPc('bs')">✋ QUÊN CHẤM CÔNG</button><button class="to-nut phu" onclick="moPc('tc')">⏱ TĂNG CA<span id="so-tc"></span></button></div></div></div>
 
 <div id="v2" class="an"><div class="top">Bước 2/3 · Nghỉ thế nào, vì sao?</div><div class="nd">
 <div class="mo" id="tom-ngay"></div>
@@ -77,15 +77,15 @@ input,textarea{width:100%;padding:12px;font-size:20px;border:2px solid var(--vie
 <p class="mo" data-zh="提交后请假单不会立即变更——<b>人事部</b>核对打卡记录后审核，年假才会退回。">Gửi xong đơn chưa đổi ngay — <b>Phòng Nhân sự</b> đối chiếu máy chấm công rồi duyệt, ngày phép mới được trả lại.</p>
 <button class="to-nut xanh" id="nut-sua" onclick="guiSua()">📨 GỬI NHÂN SỰ</button><button class="to-nut phu" onclick="hien('v4')">↩ QUAY LẠI</button></div></div>
 <!-- 07/12/2026 chi Trang duyet: phieu bo sung cham cong + tang ca online -->
-<div id="v6" class="an"><div class="top">🕘 Chấm công của tôi</div><div class="nd"><div id="bao6"></div><div id="pc-ghi"></div>
+<div id="v6" class="an"><div class="top" id="pc-top">🕘 Chấm công của tôi</div><div class="nd"><div id="bao6"></div><div id="pc-ghi"></div>
 <div id="pc-tc"></div>
-<button class="to-nut" onclick="$('f-bs').classList.toggle('an')">✋ QUÊN CHẤM CÔNG<small>nộp trước 9:00 sáng hôm sau</small></button>
-<div id="f-bs" class="an"><label>Ngày quên chấm</label><input type="date" id="bs-ngay">
+<div id="khoi-bs"><p class="mo" style="font-weight:bold">Nộp trước 9:00 sáng hôm sau.</p>
+<div id="f-bs"><label>Ngày quên chấm</label><input type="date" id="bs-ngay">
 <div class="hang"><div><label>Giờ vào</label><input type="text" id="bs-vao" placeholder="07:30" inputmode="numeric"></div><div><label>Giờ ra</label><input type="text" id="bs-ra" placeholder="16:00" inputmode="numeric"></div></div>
 <p class="mo">Chỉ điền giờ bị thiếu.</p><label>Lý do</label><div class="luoi" data-nhom="bs_ly" id="bs-ly"></div>
 <label>Ghi thêm (chọn “Khác” thì bắt buộc)</label><input type="text" id="bs-them" maxlength="200">
 <p data-zh="点击<b>提交</b>即表示本人保证所填时间属实，并已电子签名。">Bấm <b>GỬI</b> là tôi cam đoan giờ khai đúng và đã ký điện tử.</p>
-<button class="to-nut xanh" id="nut-bs" onclick="guiBs()">✅ GỬI PHIẾU</button></div>
+<button class="to-nut xanh" id="nut-bs" onclick="guiBs()">✅ GỬI PHIẾU</button></div></div>
 <div id="khoi-tc" class="an"><button class="to-nut phu" onclick="$('f-tc').classList.toggle('an')">⏱ ĐĂNG KÝ TĂNG CA<small>nộp trước 13:00 ngày tăng ca</small></button>
 <div id="f-tc" class="an"><label>Ngày tăng ca</label><input type="date" id="tc-ngay">
 <div class="hang"><div><label>Từ giờ</label><input type="text" id="tc-tu" value="16:00"></div><div><label>Đến giờ</label><input type="text" id="tc-den" value="18:00"></div></div>
@@ -104,7 +104,7 @@ function hien(id){["v0","v1","v2","v3","v4","v5","v6"].forEach(function(x){$(x).
 function dd(s){var p=s.split("-");return p[2]+"/"+p[1]+"/"+p[0]}
 function vao(){MA=$("ma").value.trim();CC=$("cccd").value.trim();$("loi0").innerHTML="";
  google.script.run.withSuccessHandler(function(r){if(!r.ok){$("loi0").innerHTML='<div class="loi">'+esc(r.loi)+'</div>';return}DL=r.du_lieu;if(DL.zh&&!LANG_TAY){LANG="zh";dichTrang()}veB1();hien("v1")}).moDn(MA,CC)}
-function veB1(){$("chao").innerHTML="👋 Chào <b style='font-size:18px;color:#222'>"+esc(DL.ten)+"</b> ("+esc(DL.nhom)+")<br>"+(DL.con!=null?"Phép năm còn: <b>"+DL.con+" ngày</b>":"<span class=mo>Chưa tính được phép còn lại</span>");
+function veB1(){demTc();$("chao").innerHTML="👋 Chào <b style='font-size:18px;color:#222'>"+esc(DL.ten)+"</b> ("+esc(DL.nhom)+")<br>"+(DL.con!=null?"Phép năm còn: <b>"+DL.con+" ngày</b>":"<span class=mo>Chưa tính được phép còn lại</span>");
  $("loi1").innerHTML=DL.loi?'<div class="loi">Lần gửi trước chưa được: '+esc(DL.loi)+'</div>':"";
  $("nut-mai").innerHTML="📅 "+(DL.la_mai?"NGÀY MAI":"NGÀY ĐI LÀM TỚI")+"<small>"+dd(DL.mai)+"</small>";$("nut-mai").onclick=function(){datNgay(DL.mai)};
  $("nut-nay").innerHTML="📅 HÔM NAY<small>"+dd(DL.hom_nay)+" – đột xuất (ốm, việc gấp)</small>";
@@ -167,7 +167,16 @@ function vePc(){var P=DL.pc;if(!P){$("pc-ghi").innerHTML='<p class="mo">Tổ ch�
  $("bs-ly").querySelectorAll(".o").forEach(function(b){b.onclick=function(){$("bs-ly").querySelectorAll(".o").forEach(function(x){x.classList.remove("chon")});b.classList.add("chon");BS.ly=b.dataset.v}});
  $("pc-ds").innerHTML=P.phieu.length?P.phieu.map(function(p){var b=p.buoc.map(function(x){return x.tt==="DUYET"?"✅ "+esc(x.ten)+" ký "+esc(x.luc):(x.tt==="TU_CHOI"?"❌ "+esc(x.ten)+" không duyệt: "+esc(x.ly_do):(x.tt==="CHO"&&x.cho?"⏳ <b>Đang chờ: "+esc(x.ten)+"</b>":"○ "+esc(x.ten)))}).join("<br>");
   return '<div class="the"><b>'+esc(p.ngay)+'</b> · '+(p.loai==="BS"?"Bổ sung chấm công"+(p.vao?" · vào "+esc(p.vao):"")+(p.ra?" · ra "+esc(p.ra):""):"Tăng ca")+(p.tre?" · TRỄ HẠN":"")+'<br><span class="mo">'+esc(p.so)+'</span><br>'+b+'<br><b>'+esc(TTP[p.tt]||p.tt)+'</b>'+(p.truy_linh?' <span class="mo">tính vào kỳ lương sau</span>':"")+(p.ghi_chu_hr?' '+esc(p.ghi_chu_hr):"")+
-  (p.huy_duoc?'<button class="to-nut do-vien" style="padding:8px;font-size:16px" onclick="huyPc('+p.id+')">Hủy phiếu</button>':"")+'</div>'}).join(""):'<p class="mo">Chưa có phiếu nào.</p>'}
+  (p.huy_duoc?'<button class="to-nut do-vien" style="padding:8px;font-size:16px" onclick="huyPc('+p.id+')">Hủy phiếu</button>':"")+'</div>'}).join(""):'<p class="mo">Chưa có phiếu nào.</p>';
+ locPc()}
+// 12/12/2026 chi Trang: tach Quen cham cong / Tang ca thanh 2 nut rieng, moi man 1 viec
+var PCM="bs";
+function moPc(m){PCM=m;$("bao6").innerHTML="";vePc();hien("v6")}
+function locPc(){var P=DL.pc,bs=PCM==="bs";$("pc-top").textContent=bs?"✋ Quên chấm công":"⏱ Tăng ca của tôi";
+ $("khoi-bs").classList.toggle("an",!bs);$("pc-tc").classList.toggle("an",bs);if(bs)$("khoi-tc").classList.add("an");
+ if(!bs&&P&&!P.tc.length)$("pc-tc").innerHTML='<p class="mo">Chưa có phiếu tăng ca nào tổ trưởng lập cho bạn.</p>';
+ $("pc-ds").querySelectorAll(".the").forEach(function(e,i){var p=P&&P.phieu[i];if(p)e.classList.toggle("an",(p.loai==="BS")!==bs)})}
+function demTc(){var P=DL&&DL.pc,n=P?P.tc.filter(function(d){return !d.yk}).length:0;if($("so-tc"))$("so-tc").innerHTML=n?' <b class="cham-do">'+n+'</b>':""}
 function guiPc(g,nut,cau){if(nut)$(nut).disabled=true;google.script.run.withSuccessHandler(function(r){if(nut)$(nut).disabled=false;if(!r.ok){alert(r.loi);return}
  $("bao6").innerHTML='<div class="tot">✅ '+cau+' Vài phút sau mở lại trang để xem.</div>';window.scrollTo(0,0)}).guiDn(MA,CC,{pc:g})}
 function guiBs(){var g={viec:"bs",ngay:$("bs-ngay").value,vao:$("bs-vao").value.trim(),ra:$("bs-ra").value.trim(),ly_do_ma:BS.ly,ly_do:$("bs-them").value.trim()};
@@ -203,7 +212,7 @@ var ZH={"Đơn xin nghỉ":"请假单","Mã nhân viên":"员工编号","4 số 
 "Chọn: hủy cả đơn / bớt ngày / đổi nửa ngày":"请选择：取消整单／减少天数／改为半天","Chọn lý do":"请选择原因","Chọn “Lý do khác” thì gõ lý do":"选择“其他原因”须填写原因","Tick ngày đi làm":"请勾选上班日期","Chọn buổi vẫn nghỉ":"请选择仍请假的时段",
 "✅ Đã gửi đề nghị cho Nhân sự — vài phút sau mở lại \"Đơn của tôi\" để xem.":"✅ 已提交人事部，几分钟后请重新打开“我的请假单”查看。",
 "Chọn lý do nghỉ":"请选择请假原因","Chọn “Lý do khác” thì nói hoặc gõ lý do":"选择“其他原因”须说明原因","Nghỉ nửa ngày chỉ chọn MỘT ngày":"请半天只能选一天",
-"🕘 Chấm công của tôi":"🕘 我的考勤","✋ QUÊN CHẤM CÔNG":"✋ 忘记打卡","nộp trước 9:00 sáng hôm sau":"次日上午9:00前提交","Ngày quên chấm":"忘记打卡日期","Giờ vào":"上班时间","Giờ ra":"下班时间","Chỉ điền giờ bị thiếu.":"只填漏打的时间。",
+"🕘 Chấm công của tôi":"🕘 我的考勤","✋ QUÊN CHẤM CÔNG":"✋ 忘记打卡","⏱ TĂNG CA":"⏱ 加班","✋ Quên chấm công":"✋ 忘记打卡","⏱ Tăng ca của tôi":"⏱ 我的加班","Nộp trước 9:00 sáng hôm sau.":"请于次日上午9:00前提交。","Chưa có phiếu tăng ca nào tổ trưởng lập cho bạn.":"组长尚未为您开加班单。","nộp trước 9:00 sáng hôm sau":"次日上午9:00前提交","Ngày quên chấm":"忘记打卡日期","Giờ vào":"上班时间","Giờ ra":"下班时间","Chỉ điền giờ bị thiếu.":"只填漏打的时间。",
 "Lý do":"原因","Ghi thêm (chọn “Khác” thì bắt buộc)":"补充说明（选“其他”必填）","✅ GỬI PHIẾU":"✅ 提交","⏱ ĐĂNG KÝ TĂNG CA":"⏱ 申请加班","nộp trước 13:00 ngày tăng ca":"加班当天13:00前提交","Ngày tăng ca":"加班日期","Từ giờ":"开始时间","Đến giờ":"结束时间",
 "Lý do tăng ca":"加班原因","Bấm Gửi = ký điện tử, gửi chủ quản duyệt.":"提交即电子签名，送主管审批。","Phiếu của tôi":"我的申请单","Chưa có phiếu nào.":"暂无申请单。","Tổ chưa dùng phiếu online.":"本部门尚未使用线上申请单。","Tăng ca của tôi":"我的加班",
 "Đang chờ ký":"待签核","Chờ nhân sự":"待人事","HOÀN TẤT":"完成","Không duyệt":"驳回","tính vào kỳ lương sau":"计入下期工资","Hủy phiếu":"取消申请单","Hủy phiếu này?":"取消此申请单？",

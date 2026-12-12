@@ -36,6 +36,7 @@ label{display:block;margin:6px 0}input[type=tel],input[type=text]{width:100%;pad
 .o-to.xam{border-color:var(--xam);color:#555}
 .tong{display:flex;border:2px solid #e3e3e3;border-radius:12px;margin:8px 0}.tong div{flex:1;text-align:center;padding:8px 2px;font-size:16px}
 .tong div b{display:block;font-size:28px}.cl{color:var(--lam)}.cd{color:var(--do)}.cx{color:#666}
+.tabs{display:flex;gap:6px;margin:4px 0 8px}.tabs:empty{display:none}.tabs button{flex:1;position:relative;border:2px solid var(--lam);background:#fff;color:var(--lam);border-radius:10px;padding:8px 2px;font-size:16px;font-weight:bold;cursor:pointer}.tabs button i{display:block;font-style:normal;font-size:24px}.tabs button.dang{background:var(--lam);color:#fff}
 .muc{padding:10px 2px 2px;font-size:18px;font-weight:bold;color:#333}
 .ng{margin:7px 0;border-radius:12px;padding:10px 12px;font-size:19px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;min-height:56px}
 .ng small{display:block;font-size:16px;color:#444;margin-top:2px}
@@ -70,7 +71,7 @@ label{display:block;margin:6px 0}input[type=tel],input[type=text]{width:100%;pad
 <div id="v0"><div id="loi0"></div><label><b>Mã 4 số · 4位密码</b></label><input id="ma" type="tel" maxlength="4" inputmode="numeric" autocomplete="off">
 <button class="to-nut" onclick="vao()">VÀO · 进入 ➜</button></div>
 <div id="nhap"></div><div id="loi-cong"></div>
-<div id="v1" class="an"><div id="bao"></div><div id="ds"></div><div id="pc"></div></div>
+<div id="v1" class="an"><div id="tab" class="tabs"></div><div id="bao"></div><div id="ds"></div><div id="pc"></div></div>
 <div id="vc" class="an"></div>
 </div>
 <div class="thanh an" id="thanh"></div>
@@ -97,18 +98,28 @@ function ve(){var T=DL.zh?L.zh:L.vi;if(!C){$("tieu-de").textContent=DL.ten+" · 
  var sach=DL.the.filter(function(t){return !t.canh.length}).map(function(t){return t.id});
  $("ds").innerHTML=(C&&DL.don_mo===false?'<p class="tot">Đơn nghỉ online áp dụng từ 01/01/2027.</p>':(h||'<p class="tot">'+T.het+'</p>'))+(sach.length?'<button class="to-nut" onclick="gui(['+sach.join(",")+'])">'+T.tat_ca+' ('+sach.length+')</button><p class="mo" style="text-align:center">'+T.ky+'</p>':"");vePc()}
 /* ---------------- PHIEU BO SUNG CONG / TANG CA (07/12/2026) ---------------- */
-var LP={vi:{tieu:"🕘 Phiếu bổ sung công / tăng ca chờ ký",bs:"✋ Bổ sung chấm công",tc:"⏱ Tăng ca",may:"Máy chấm",vao:"vào",ra:"ra",khong:"không quẹt",dk:"Giờ ĐK",duyet:"Giờ duyệt",bo:"bỏ",ly_sua:"lý do giảm giờ / bỏ",tre:"NỘP TRỄ",dx:"ĐỘT XUẤT",yk:"NLĐ",DONG_Y:"đồng ý",TU_CHOI:"từ chối",TT_HO:"TT đã hỏi","":"chưa bấm",het:"Không có phiếu nào chờ ký 👍",ok:"✅ KÝ DUYỆT",no:"❌ KHÔNG DUYỆT",ly:"Lý do",thieu:"Giảm giờ / bỏ người phải ghi lý do",chon:"Chọn lý do"},
- zh:{tieu:"🕘 待签补卡／加班单",bs:"✋ 补卡申请",tc:"⏱ 加班申请",may:"打卡机",vao:"进",ra:"出",khong:"未打卡",dk:"申请时数",duyet:"核准时数",bo:"删除",ly_sua:"删减原因",tre:"逾期",dx:"临时",yk:"员工",DONG_Y:"同意",TU_CHOI:"拒绝",TT_HO:"组长已问","":"未确认",het:"暂无待签 👍",ok:"✅ 批准",no:"❌ 驳回",ly:"原因",thieu:"删减时数／人员须填写原因",chon:"请选择原因"}};
-function vePc(){var P=DL.pc;if(!P){$("pc").innerHTML="";return}var T=DL.zh?LP.zh:LP.vi;
- var h='<div class="muc">'+T.tieu+' ('+P.the.length+')</div>'+(P.loi?'<div class="loi">⚠ '+esc(P.loi)+'</div>':"");
- h+=P.the.map(function(t){var tc=DL.ly_do_tc.map(function(x){return '<label><input type="radio" name="ptc'+t.id+'" value="'+x[0]+'"> '+esc(x[1])+'</label>'}).join("");
+var LP={vi:{tieu:"🕘 Phiếu bổ sung công / tăng ca chờ ký",tieu_bs:"✋ Phiếu quên chấm công chờ ký",tieu_tc:"⏱ Phiếu tăng ca chờ duyệt",bs:"✋ Bổ sung chấm công",tc:"⏱ Tăng ca",may:"Máy chấm",vao:"vào",ra:"ra",khong:"không quẹt",dk:"Giờ ĐK",duyet:"Giờ duyệt",bo:"bỏ",ly_sua:"lý do giảm giờ / bỏ",tre:"NỘP TRỄ",dx:"ĐỘT XUẤT",yk:"NLĐ",DONG_Y:"đồng ý",TU_CHOI:"từ chối",TT_HO:"TT đã hỏi","":"chưa bấm",het:"Không có phiếu nào chờ ký 👍",ok:"✅ KÝ DUYỆT",no:"❌ KHÔNG DUYỆT",ly:"Lý do",thieu:"Giảm giờ / bỏ người phải ghi lý do",chon:"Chọn lý do"},
+ zh:{tieu:"🕘 待签补卡／加班单",tieu_bs:"✋ 待签补卡单",tieu_tc:"⏱ 待签加班单",bs:"✋ 补卡申请",tc:"⏱ 加班申请",may:"打卡机",vao:"进",ra:"出",khong:"未打卡",dk:"申请时数",duyet:"核准时数",bo:"删除",ly_sua:"删减原因",tre:"逾期",dx:"临时",yk:"员工",DONG_Y:"同意",TU_CHOI:"拒绝",TT_HO:"组长已问","":"未确认",het:"暂无待签 👍",ok:"✅ 批准",no:"❌ 驳回",ly:"原因",thieu:"删减时数／人员须填写原因",chon:"请选择原因"}};
+// 12/12/2026 chi Trang: tach 3 the Don nghi / Quen cham / Tang ca, moi the 1 viec
+var TAB=null;
+function veTab(P){var z=DL.zh,bs=P.the.filter(function(t){return t.loai=="BS"}).length,tc=P.the.length-bs;
+ if(TAB==null)TAB=(DL.the.length||(!bs&&!tc))?"don":(bs?"bs":"tc");
+ var b=[["don","📝",z?"请假单":"Đơn nghỉ",DL.the.length],["bs","✋",z?"补卡":"Quên chấm",bs],["tc","⏱",z?"加班":"Tăng ca",tc]];
+ $("tab").innerHTML=b.map(function(x){return '<button class="'+(TAB==x[0]?"dang":"")+'" onclick="doiTab(\''+x[0]+'\')"><i>'+x[1]+'</i>'+x[2]+(x[3]?'<span class="cham">'+x[3]+'</span>':"")+'</button>'}).join("");
+ $("ds").classList.toggle("an",TAB!="don")}
+function doiTab(t){TAB=t;$("bao").innerHTML="";vePc();window.scrollTo(0,0)}
+function vePc(){var P=DL.pc;if(!P){$("pc").innerHTML="";$("tab").innerHTML="";$("ds").classList.remove("an");return}var T=DL.zh?LP.zh:LP.vi;
+ veTab(P);if(TAB=="don"){$("pc").innerHTML="";return}
+ var THE=P.the.filter(function(t){return (t.loai=="BS")==(TAB=="bs")});
+ var h='<div class="muc">'+(TAB=="bs"?T.tieu_bs:T.tieu_tc)+' ('+THE.length+')</div>'+(P.loi?'<div class="loi">⚠ '+esc(P.loi)+'</div>':"");
+ h+=THE.map(function(t){var tc=DL.ly_do_tc.map(function(x){return '<label><input type="radio" name="ptc'+t.id+'" value="'+x[0]+'"> '+esc(x[1])+'</label>'}).join("");
   var nd=(t.tre?'<span class="nhan">'+T.tre+'</span> ':"")+(t.dx?'<span class="nhan">'+T.dx+'</span>':"")+'<div style="font-size:19px;font-weight:bold">'+(t.loai=="BS"?T.bs:T.tc)+' · '+esc(t.ngay)+'</div><span class="mo">'+esc(t.so)+' · '+esc(t.nhom)+'</span>';
   if(t.loai=="BS")nd+='<div>👤 <b>'+esc(t.ten)+'</b> <span class="mo">'+esc(t.ma)+'</span></div><div>🕘 '+T.vao+' <b>'+(esc(t.vao)||"—")+'</b> · '+T.ra+' <b>'+(esc(t.ra)||"—")+'</b></div><div class="mo">'+T.may+': '+T.vao+' '+(esc(t.may_vao)||T.khong)+' · '+T.ra+' '+(esc(t.may_ra)||T.khong)+'</div><div>💬 '+T.ly+': '+esc(t.ly)+(t.ly_do?" – "+esc(t.ly_do):"")+'</div>';
   else nd+='<div>💬 '+esc(t.ly_do)+'</div>'+t.dong.map(function(d){return '<div style="border-top:1px solid #eee;padding:6px 0"><b>'+esc(d.ten)+'</b> <span class="mo">'+esc(d.ma)+' · '+esc(d.tu)+'→'+esc(d.den)+' · '+T.may+' '+T.ra+' '+(esc(d.may_ra)||T.khong)+' · '+T.yk+': '+esc(T[d.yk||""]||d.yk)+'</span>'+(d.ghi_chu?'<br><span class="mo">'+esc(d.ghi_chu)+'</span>':"")+(d.canh_bao?'<div class="loi">⚠ '+esc(d.canh_bao)+'</div>':"")+
    '<div class="hang" style="align-items:center"><span>'+T.dk+' <b>'+d.gio+'</b></span><span>'+T.duyet+' <input type="text" id="pg'+d.id+'" value="'+d.gio+'" inputmode="decimal" style="width:70px;padding:6px;font-size:18px"></span><label style="margin:0"><input type="checkbox" id="pb'+d.id+'"> '+T.bo+'</label></div><input type="text" id="pl'+d.id+'" placeholder="'+T.ly_sua+'" maxlength="200" style="font-size:16px;padding:6px"></div>'}).join("");
   return '<div class="the">'+nd+'<div class="hang"><button class="to-nut" onclick="duyetPc('+t.id+')">'+T.ok+'</button><button class="to-nut vien-do" onclick="$(\'ptc-'+t.id+'\').classList.toggle(\'an\')">'+T.no+'</button></div>'+
    '<div id="ptc-'+t.id+'" class="an">'+tc+'<input type="text" id="pthem'+t.id+'" maxlength="200"><button class="to-nut do" onclick="tuChoiPc('+t.id+')">'+T.no+'</button></div></div>'}).join("")||'<p class="tot">'+T.het+'</p>';
- if(P.to)h+=veLapTo(P)+veBsHo(P);
+ if(P.to)h+=(TAB=="tc"?veLapTo(P):veBsHo(P));
  $("pc").innerHTML=h}
 function veBsHo(P){var h='<div class="muc">✋ Lập hộ phiếu quên chấm công</div><p class="mo">Cho công nhân không dùng điện thoại. Bấm Gửi = tổ trưởng lập hộ và ký, gửi chủ quản ký.</p>';
  var hq=new Date(P.hom_nay);hq.setDate(hq.getDate()-1);

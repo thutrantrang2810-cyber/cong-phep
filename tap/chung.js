@@ -122,6 +122,7 @@
     for (var k in W.DN) { W.DN[k].don = []; W.DN[k].con = 8; W.DN[k].hom_nay = HOM_NAY; if (W.DN[k].pc) { W.DN[k].pc.phieu = []; W.DN[k].pc.tc = []; } }
     W.DN.__tap = 1;
   }
+  function tenZhTo(ma) { var t = (W.DD.totruong.pc.to || []).filter(function (x) { return x[2] == ma; })[0]; return t ? (t[5] || "") : ""; }
   function nguoi(ma) { chuanBi(); return W.DN[ma] || {ma: ma, ten: ma, nhom: "", zh: false}; }
   function moiId() { return Math.floor(Date.now() / 1000) % 100000000 * 100 + Math.floor(Math.random() * 100); }
   function gio() { var d = new Date(); return ("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2); }
@@ -221,7 +222,7 @@
           return {id: x.id, so: x.so, loai: "BS", ngay: dmy(x.ngay), nhom: n.nhom + (x.ho ? " · tổ trưởng lập hộ" : ""), tre: false, dx: false, ly_do: x.ly_do,
             ten: n.ten, ma: x.ma, vao: x.vao, ra: x.ra, may_vao: x.vao ? "" : "07:21", may_ra: x.ra ? "" : "16:02", ly: BS_VI[x.ly_do_ma] || x.ly_do_ma}; }
         return {id: x.id, so: x.so, loai: "TC", ngay: dmy(x.ngay), nhom: "Phòng May – Tổ 5", tre: false, dx: false, ly_do: x.ly_do,
-          dong: x.dong.map(function (d) { return {id: d.id, ma: d.ma, ten: nguoi(d.ma).ten, tu: d.tu, den: d.den, gio: d.gio, may_ra: "", yk: d.yk,
+          dong: x.dong.map(function (d) { var tz = tenZhTo(d.ma); return {id: d.id, ma: d.ma, ten: (vt.indexOf("TT") < 0 && tz) || nguoi(d.ma).ten, ten_vi: nguoi(d.ma).ten, ten_zh: tz, tu: d.tu, den: d.den, gio: d.gio, may_ra: "", yk: d.yk,
             ghi_chu: "", canh_bao: MANG_THAI[d.ma] || ""}; })};
       });
     if (tok == "totruong") {

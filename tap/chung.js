@@ -366,6 +366,8 @@
           '<p class="mo">—</p>';
         ds.insertAdjacentHTML("beforeend", h); };
     }
+    /* ban tap: don toi ngay, khong can dong "dang ghi nhan 5 phut" */
+    if (typeof W.themDangGui == "function") W.themDangGui = function () {};
     /* tu dang nhap khi mo tu trang tap */
     var tu = Q.get("vao");
     if (tu) {
